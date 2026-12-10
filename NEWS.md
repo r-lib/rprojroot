@@ -1,6 +1,6 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
-# rprojroot 2.1.2
+# rprojroot 2.1.2 (2026-12-11)
 
 ## Bug fixes
 

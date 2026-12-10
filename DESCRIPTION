@@ -1,7 +1,7 @@
 Package: rprojroot
 Title: Finding Files in Project Subdirectories
-Version: 2.1.1.9022
-Date: 2026-10-11
+Version: 2.1.2
+Date: 2026-12-11
 Authors@R: 
     person("Kirill", "Müller", , "kirill@cynkra.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-1416-3412"))
