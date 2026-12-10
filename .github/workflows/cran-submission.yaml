@@ -1,0 +1,37 @@
+# Submits the package to CRAN with the reusable workflow of krlmlr/r-release-actions.
+# It builds nothing: it uploads the tarball that a green run of R-CMD-check.yaml on the same commit built, checked and uploaded.
+# That run is one dispatched on the same commit with `cran-submission` on:
+# `gh workflow run R-CMD-check.yaml --repo r-lib/rprojroot --ref <branch> -f cran-submission=true`.
+# Dispatch it after the push: a push run and a dispatch run of the same commit share a concurrency group, and the later one cancels the earlier one.
+# Dispatch it by hand on the release branch, or on `main` for a fix made there:
+# `gh workflow run cran-submission.yaml --repo r-lib/rprojroot --ref <branch> [-f dry-run=true]`.
+# Only on r-lib/rprojroot: in a fork, the job is skipped.
+# The README of krlmlr/r-release-actions describes what each job does and what it expects from the package.
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: "Dry run: check and report everything, but write no release and send nothing to CRAN"
+        type: boolean
+        default: false
+      resubmit:
+        description: "Submit a version that an earlier attempt submitted already: after a rejection, or when CRAN never received it"
+        type: boolean
+        default: false
+
+name: CRAN submission
+
+permissions: {}
+
+jobs:
+  submit:
+    if: github.repository == 'r-lib/rprojroot'
+    uses: krlmlr/r-release-actions/.github/workflows/cran-submission.yaml@main
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+    with:
+      sha: ${{ github.sha }}
+      dry-run: ${{ inputs.dry-run }}
+      resubmit: ${{ inputs.resubmit }}

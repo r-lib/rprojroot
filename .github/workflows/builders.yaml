@@ -1,0 +1,37 @@
+# Uploads the checked tarball to win-builder and macbuilder with the reusable workflow of krlmlr/r-release-actions.
+# It builds nothing: it takes the tarball from a green run of R-CMD-check.yaml on the same commit.
+# That run is one dispatched on the same commit with `cran-submission` on:
+# `gh workflow run R-CMD-check.yaml --repo r-lib/rprojroot --ref <branch> -f cran-submission=true`.
+# Dispatch it after the push: a push run and a dispatch run of the same commit share a concurrency group, and the later one cancels the earlier one.
+# Every upload is started by hand, because each one sends an email:
+# `gh workflow run builders.yaml --repo r-lib/rprojroot --ref <branch> [-f queues="R-devel R-release"]`.
+# Only on r-lib/rprojroot: in a fork, the job is skipped.
+# The README of krlmlr/r-release-actions describes what each job does.
+on:
+  workflow_dispatch:
+    inputs:
+      queues:
+        description: "Space-separated win-builder queues: R-devel, R-release, R-oldrelease"
+        type: string
+        default: "R-devel"
+      dry-run:
+        description: "Dry run: check and report everything, but upload nothing and write no comment"
+        type: boolean
+        default: false
+
+name: builders
+
+permissions: {}
+
+jobs:
+  builders:
+    if: github.repository == 'r-lib/rprojroot'
+    uses: krlmlr/r-release-actions/.github/workflows/builders.yaml@main
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: write
+    with:
+      sha: ${{ github.sha }}
+      dry-run: ${{ inputs.dry-run }}
+      queues: ${{ inputs.queues }}

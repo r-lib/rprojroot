@@ -1,0 +1,22 @@
+# Checks that a commit is ready for a CRAN release with the reusable workflow of krlmlr/r-release-actions:
+# it fails on what CRAN requires, reports on what CRAN expects, and keeps one comment on the checklist pull request.
+# Dispatch it by hand on the release branch: `gh workflow run release-gate.yaml --repo r-lib/rprojroot --ref <branch>`.
+# Only on r-lib/rprojroot: in a fork, the job is skipped.
+# The README of krlmlr/r-release-actions describes what each job does.
+on:
+  workflow_dispatch:
+
+name: release-gate
+
+permissions: {}
+
+jobs:
+  gate:
+    if: github.repository == 'r-lib/rprojroot'
+    uses: krlmlr/r-release-actions/.github/workflows/release-gate.yaml@main
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: write
+    with:
+      sha: ${{ github.sha }}
