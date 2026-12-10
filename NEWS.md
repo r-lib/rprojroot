@@ -574,6 +574,9 @@
 - Fix test that fails on Windows only on CRAN.
 
 
+# rprojroot 1.0-1 (2016-03-27)
+
+
 # rprojroot 1.0 (2016-03-26)
 
 Initial CRAN release.
