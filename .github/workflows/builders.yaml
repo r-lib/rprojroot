@@ -5,7 +5,6 @@
 # Dispatch it after the push: a push run and a dispatch run of the same commit share a concurrency group, and the later one cancels the earlier one.
 # Every upload is started by hand, because each one sends an email:
 # `gh workflow run builders.yaml --repo r-lib/rprojroot --ref <branch> [-f queues="R-devel R-release"]`.
-# Only on r-lib/rprojroot: in a fork, the job is skipped.
 # The README of krlmlr/r-release-actions describes what each job does.
 on:
   workflow_dispatch:
@@ -25,7 +24,6 @@ permissions: {}
 
 jobs:
   builders:
-    if: github.repository == 'r-lib/rprojroot'
     uses: krlmlr/r-release-actions/.github/workflows/builders.yaml@main
     permissions:
       actions: read

@@ -1,7 +1,6 @@
 # Finishes a release once CRAN has accepted it, with the reusable workflow of krlmlr/r-release-actions.
 # A run without a draft release does nothing.
 # Nightly, and by hand with `gh workflow run release-status.yaml --repo r-lib/rprojroot [-f dry-run=true]`.
-# Only on r-lib/rprojroot: in a fork, the job is skipped.
 # The README of krlmlr/r-release-actions describes what each job does.
 on:
   schedule:
@@ -19,7 +18,6 @@ permissions: {}
 
 jobs:
   release-status:
-    if: github.repository == 'r-lib/rprojroot'
     uses: krlmlr/r-release-actions/.github/workflows/release-status.yaml@main
     permissions:
       contents: write

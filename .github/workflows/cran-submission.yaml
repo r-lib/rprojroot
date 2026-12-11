@@ -5,7 +5,6 @@
 # Dispatch it after the push: a push run and a dispatch run of the same commit share a concurrency group, and the later one cancels the earlier one.
 # Dispatch it by hand on the release branch, or on `main` for a fix made there:
 # `gh workflow run cran-submission.yaml --repo r-lib/rprojroot --ref <branch> [-f dry-run=true]`.
-# Only on r-lib/rprojroot: in a fork, the job is skipped.
 # The README of krlmlr/r-release-actions describes what each job does and what it expects from the package.
 on:
   workflow_dispatch:
@@ -25,7 +24,6 @@ permissions: {}
 
 jobs:
   submit:
-    if: github.repository == 'r-lib/rprojroot'
     uses: krlmlr/r-release-actions/.github/workflows/cran-submission.yaml@main
     permissions:
       actions: read
