@@ -35,7 +35,8 @@ This is especially useful for composite root criteria created with \code{\link[=
 Starting from the working directory, the \code{find_root()} function searches for the root.
 If a root is found, the \code{...} arguments are used to construct a path;
 thus, if no extra arguments are given, the root is returned.
-If no root is found, an error is thrown.
+If no root is found, an error is thrown that names the starting path
+and describes the criterion that was searched for.
 }
 \examples{
 \dontrun{

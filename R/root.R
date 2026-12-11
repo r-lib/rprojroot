@@ -69,7 +69,8 @@ print.root_criterion <- function(x, ...) {
 #' Starting from the working directory, the `find_root()` function searches for the root.
 #' If a root is found, the `...` arguments are used to construct a path;
 #' thus, if no extra arguments are given, the root is returned.
-#' If no root is found, an error is thrown.
+#' If no root is found, an error is thrown that names the starting path
+#' and describes the criterion that was searched for.
 #'
 #' @inheritParams find_root_file
 #' @return The normalized path of the root as specified by the search criterion.
@@ -89,7 +90,7 @@ print.root_criterion <- function(x, ...) {
 find_root <- function(criterion, path = ".") {
   criterion <- as_root_criterion(criterion)
 
-  start_path <- get_start_path(path, criterion$subdir)
+  start_path <- get_start_path(path, criterion)
   path <- start_path
 
   for (i in seq_len(.MAX_DEPTH)) {
@@ -114,10 +115,20 @@ find_root <- function(criterion, path = ".") {
 
 .MAX_DEPTH <- 100L
 
-get_start_path <- function(path, subdirs) {
-  path <- normalizePath(path, winslash = "/", mustWork = TRUE)
+get_start_path <- function(path, criterion) {
+  path <- tryCatch(
+    normalizePath(path, winslash = "/", mustWork = TRUE),
+    error = function(e) {
+      stop(
+        "Cannot search for a root directory starting from '", path, "': ",
+        conditionMessage(e), "\n",
+        paste(format(criterion), collapse = "\n"),
+        call. = FALSE
+      )
+    }
+  )
 
-  for (subdir in subdirs) {
+  for (subdir in criterion$subdir) {
     subdir_path <- file.path(path, subdir)
     if (dir.exists(subdir_path)) {
       return(subdir_path)
