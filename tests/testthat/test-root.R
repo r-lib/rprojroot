@@ -299,6 +299,21 @@ test_that("finds root", {
   )
 })
 
+test_that("error for nonexistent starting path has context", {
+  expect_error(
+    find_package_root_file("DESCRIPTION", path = "definitelynot"),
+    "Cannot search for a root directory starting from 'definitelynot'"
+  )
+  expect_error(
+    find_package_root_file("DESCRIPTION", path = "definitelynot"),
+    "Root criterion: contains a file 'DESCRIPTION'"
+  )
+  expect_error(
+    find_root(is_r_package, path = "definitelynot"),
+    "Cannot search for a root directory starting from 'definitelynot'"
+  )
+})
+
 test_that("stops if depth reached", {
   find_root_mocked <- find_root
   mock_env <- new.env()
