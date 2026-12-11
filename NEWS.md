@@ -1,5 +1,120 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# rprojroot 2.1.1.9022 (2026-12-11)
+
+## Features
+
+### ci
+
+- Delete a PR's head branch once the PR is closed (https://github.com/cynkra/cynkratemplate/issues/169).
+
+  From https://github.com/cynkra/cynkratemplate/commit/70dc358d85e0353c36d4b9c1eb74d76a9bb1622f.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/rprojroot/commit/420bf657676ce8893e903795501e5991f4b8471d
+
+### ci
+
+- Build the source tarball once per check run, check that file, and upload it (https://github.com/cynkra/cynkratemplate/issues/162).
+
+  From https://github.com/cynkra/cynkratemplate/commit/68604c08be50ce55d9323a04535c58e20ce48e2f.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/rprojroot/commit/fbc8246a0216d9b8712a674bf0575937dd241dc1
+
+### ci
+
+- Render the README by default, with `false` to opt out (https://github.com/cynkra/cynkratemplate/issues/153).
+
+  From https://github.com/cynkra/cynkratemplate/commit/c2f5a4897aefe3c549aa0339dd8f2e6eb264c164.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/rprojroot/commit/89724571fe5dbbb23cdc5175b473373ba7cdf1eb
+
+## Chore
+
+- Auto-update from GitHub Actions (#267).
+
+- Declare every vignette builder in DESCRIPTION.
+
+  - chore: Tidy DESCRIPTION with usethis::use_tidy_description()
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - chore: Declare every vignette builder in DESCRIPTION
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+- Tidy DESCRIPTION with usethis::use_tidy_description().
+
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  Staged-in: https://github.com/krlmlr/rprojroot/pull/12
+
+- Install usethis to render the README.
+
+  The template now renders README.Rmd by default, and the README runs usethis, which DESCRIPTION did not declare.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/rprojroot/commit/2d2625603c2e22b4c25c7db0c957dfcd9ac80816
+
+## Continuous integration
+
+- Accept snapshots even when the package masks base functions (https://github.com/cynkra/cynkratemplate/issues/174).
+
+  From https://github.com/cynkra/cynkratemplate/commit/20697980d741596fe7d02d1baf9563dc96f85130.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/rprojroot/commit/bfb26ed7300ff44b012d671264052cd42c71aa36
+
+- Remove reverse dependencies recursively before checking (https://github.com/cynkra/cynkratemplate/issues/173).
+
+  From https://github.com/cynkra/cynkratemplate/commit/a97b3a52619ab1f64149ec33eb4b11ec282526e5.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/rprojroot/commit/3ae1667d45860778a0ce25f0a282a1a29f5a786d
+
+- Move the common actions to their latest major versions (https://github.com/cynkra/cynkratemplate/issues/171).
+
+  From https://github.com/cynkra/cynkratemplate/commit/57432b7ee34e2950bae656e165b26b96236a200d.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/rprojroot/commit/cc03faa01d7e809a9ac2816f8fe43a52435b0a3d
+
+- Call the shared tarball actions at `@main` (https://github.com/cynkra/cynkratemplate/issues/167).
+
+  From https://github.com/cynkra/cynkratemplate/commit/c476eb732f3b9d2dc386cacff76aecd055c6ecef.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/rprojroot/commit/fc5ce89579c1ce0bb5253e08deab6110b5a350f3
+
+- Skip checks for documentation-only pull requests (https://github.com/cynkra/cynkratemplate/issues/101).
+
+  From https://github.com/cynkra/cynkratemplate/commit/f9a6eea8eda08c44621cd2df1ebd90f5a69cd1c8.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/rprojroot/commit/9b4a7e02902d8634049a9b9ff824f9952f1d606d
+
+- Check pull requests against release branches (https://github.com/cynkra/cynkratemplate/issues/163).
+
+  From https://github.com/cynkra/cynkratemplate/commit/f158c527768fd1218518def0d550c926d924eff4.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/rprojroot/commit/335145f34fef982e2d0798fee77df31cf1f38267
+
+
 # rprojroot 2.1.1.9021 (2026-10-11)
 
 ## Chore
