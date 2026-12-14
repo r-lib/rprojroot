@@ -1,8 +1,26 @@
 # Changelog
 
-## rprojroot 2.1.1 (2025-08-26)
+## rprojroot 2.1.2 (2026-12-14)
 
-CRAN release: 2025-08-26
+### Bug fixes
+
+- [`find_root()`](https://rprojroot.r-lib.org/reference/find_root.md),
+  [`find_root_file()`](https://rprojroot.r-lib.org/reference/find_root_file.md)
+  and the `find_*_root_file()` functions now report a start `path` that
+  cannot be resolved as their own error, with the reason given by the
+  system, instead of an error from
+  [`normalizePath()`](https://rdrr.io/r/base/normalizePath.html)
+  ([\#119](https://github.com/r-lib/rprojroot/issues/119)).
+
+### Documentation
+
+- The README states the goals and non-goals of the package
+  ([\#254](https://github.com/r-lib/rprojroot/issues/254)).
+
+- New contributing guide
+  ([\#96](https://github.com/r-lib/rprojroot/issues/96)).
+
+## rprojroot 2.1.1 (2025-08-26)
 
 ### Features
 
@@ -16,8 +34,6 @@ CRAN release: 2025-08-26
   ([\#161](https://github.com/r-lib/rprojroot/issues/161)).
 
 ## rprojroot 2.1.0 (2025-07-12)
-
-CRAN release: 2025-07-12
 
 ### Bug fixes
 
@@ -74,8 +90,6 @@ CRAN release: 2025-07-12
 
 ## rprojroot 2.0.4 (2023-11-05)
 
-CRAN release: 2023-11-05
-
 ### Features
 
 - Add `is_renv_project` criterion looking for an `renv.lock` file
@@ -97,8 +111,6 @@ CRAN release: 2023-11-05
 
 ## rprojroot 2.0.3 (2022-03-25)
 
-CRAN release: 2022-04-02
-
 - Add `is_pkgdown_project` root criterion looking for a `_pkgdown.yml`,
   `_pkgdown.yaml`, `pkgdown/_pkgdown.yml` and/or `inst/_pkgdown.yml`
   file ([\#79](https://github.com/r-lib/rprojroot/issues/79),
@@ -106,8 +118,6 @@ CRAN release: 2022-04-02
 - Avoid `LazyData` in `DESCRIPTION`.
 
 ## rprojroot 2.0.2 (2020-11-15)
-
-CRAN release: 2020-11-15
 
 ### Features
 
@@ -174,14 +184,10 @@ CRAN release: 2020-11-15
 
 ## rprojroot 1.3-2 (2017-12-22)
 
-CRAN release: 2018-01-03
-
 - Availability of suggested packages knitr and rmarkdown, and pandoc, is
   now checked before running the corresponding tests.
 
 ## rprojroot 1.3-1 (2017-12-18)
-
-CRAN release: 2017-12-18
 
 - Adapt to testthat 2.0.0.
 - New [`thisfile()`](https://rprojroot.r-lib.org/reference/thisfile.md),
@@ -196,8 +202,6 @@ CRAN release: 2017-12-18
   [@karldw](https://github.com/karldw)).
 
 ## rprojroot 1.2 (2017-01-15)
-
-CRAN release: 2017-01-16
 
 - New root criteria
   - `is_projectile_project` recognize projectile projects
@@ -221,8 +225,6 @@ CRAN release: 2017-01-16
     functions instead of a function.
 
 ## rprojroot 1.1 (2016-10-29)
-
-CRAN release: 2016-10-29
 
 - Compatibility
   - Compatible with R \>= 3.0.0 with the help of the `backports`
@@ -256,13 +258,11 @@ CRAN release: 2016-10-29
 
 ## rprojroot 1.0-2 (2016-03-28)
 
-CRAN release: 2016-03-28
-
 - Fix test that fails on Windows only on CRAN.
 
-## rprojroot 1.0 (2016-03-26)
+## rprojroot 1.0-1 (2016-03-27)
 
-CRAN release: 2016-03-26
+## rprojroot 1.0 (2016-03-26)
 
 Initial CRAN release.
 

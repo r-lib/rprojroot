@@ -80,7 +80,7 @@ readLines(root$find_file("DESCRIPTION"), 3)
 
     ## [1] "Package: rprojroot"                            
     ## [2] "Title: Finding Files in Project Subdirectories"
-    ## [3] "Version: 2.1.1"
+    ## [3] "Version: 2.1.2"
 
 There is one exception: if the first component passed to `find_file()`
 is already an absolute path. This allows safely applying this function
@@ -94,7 +94,7 @@ readLines(root$find_file(path, "DESCRIPTION"), 3)
 
     ## [1] "Package: rprojroot"                            
     ## [2] "Title: Finding Files in Project Subdirectories"
-    ## [3] "Version: 2.1.1"
+    ## [3] "Version: 2.1.2"
 
 You can also construct an accessor to your root using the
 `root$make_fix_file()` function:
@@ -118,7 +118,7 @@ withr::with_dir(
 
     ## [1] "Package: rprojroot"                            
     ## [2] "Title: Finding Files in Project Subdirectories"
-    ## [3] "Version: 2.1.1"
+    ## [3] "Version: 2.1.2"
 
 If you know the absolute path of some directory below your project, but
 cannot be sure of your current working directory, pass that absolute
@@ -180,13 +180,12 @@ library(rprojroot)
 dir(find_root(has_file("DESCRIPTION")))
 ```
 
-    ##  [1] "_pkgdown.yml"     "codecov.yml"      "cran-comments.md"
-    ##  [4] "DESCRIPTION"      "index.md"         "inst"            
-    ##  [7] "LICENSE"          "LICENSE.md"       "man"             
-    ## [10] "NAMESPACE"        "NEWS.md"          "R"               
-    ## [13] "README.md"        "README.Rmd"       "revdep"          
-    ## [16] "rprojroot.Rproj"  "tests"            "TODO.md"         
-    ## [19] "vignettes"
+    ##  [1] "_pkgdown.yml"    "codecov.yml"     "DESCRIPTION"    
+    ##  [4] "index.md"        "inst"            "LICENSE"        
+    ##  [7] "LICENSE.md"      "man"             "NAMESPACE"      
+    ## [10] "NEWS.md"         "R"               "README.md"      
+    ## [13] "README.Rmd"      "revdep"          "rprojroot.Rproj"
+    ## [16] "tests"           "TODO.md"         "vignettes"
 
 #### Relative paths to a stable root
 
@@ -456,7 +455,7 @@ R
     ## function(..., path = ".") {
     ##     find_root_file(..., criterion = criterion, path = path)
     ##   }
-    ## <environment: 0x555ac4f5ff00>
+    ## <environment: 0x56a04cc29f70>
 
 ``` r
 
@@ -491,7 +490,7 @@ F
     ## 
     ##     path(.(root), ...)
     ##   }
-    ## <environment: 0x555ac5de8350>
+    ## <environment: 0x56a04e8f51c0>
 
 ``` r
 
@@ -545,8 +544,10 @@ readLines(F("NAMESPACE"))
     ## [44] "export(thisfile_r)"                          
     ## [45] "export(thisfile_rscript)"                    
     ## [46] "export(thisfile_source)"                     
-    ## [47] "importFrom(utils,str)"                       
-    ## [48] "importFrom(utils,tail)"
+    ## [47] "importFrom(utils,"                           
+    ## [48] "  str,"                                      
+    ## [49] "  tail"                                      
+    ## [50] ")"
 
 This is a more robust alternative to `$find_file()`, because it *fixes*
 the project directory when `$make_fix_file()` is called, instead of
@@ -565,7 +566,7 @@ withr::with_dir(
 )
 ```
 
-    ## [1] 1200
+    ## [1] 1189
 
 The `make_fix_file()` member function also accepts an optional `path`
 argument, in case you know your project’s root but the current working
