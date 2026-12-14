@@ -80,7 +80,7 @@ readLines(root$find_file("DESCRIPTION"), 3)
 
     ## [1] "Package: rprojroot"                            
     ## [2] "Title: Finding Files in Project Subdirectories"
-    ## [3] "Version: 2.1.1.9021"
+    ## [3] "Version: 2.1.2.9000"
 
 There is one exception: if the first component passed to `find_file()`
 is already an absolute path. This allows safely applying this function
@@ -94,7 +94,7 @@ readLines(root$find_file(path, "DESCRIPTION"), 3)
 
     ## [1] "Package: rprojroot"                            
     ## [2] "Title: Finding Files in Project Subdirectories"
-    ## [3] "Version: 2.1.1.9021"
+    ## [3] "Version: 2.1.2.9000"
 
 You can also construct an accessor to your root using the
 `root$make_fix_file()` function:
@@ -118,7 +118,7 @@ withr::with_dir(
 
     ## [1] "Package: rprojroot"                            
     ## [2] "Title: Finding Files in Project Subdirectories"
-    ## [3] "Version: 2.1.1.9021"
+    ## [3] "Version: 2.1.2.9000"
 
 If you know the absolute path of some directory below your project, but
 cannot be sure of your current working directory, pass that absolute
@@ -181,13 +181,13 @@ library(rprojroot)
 dir(find_root(has_file("DESCRIPTION")))
 ```
 
-    ##  [1] "_pkgdown.yml"     "check"            "codecov.yml"     
-    ##  [4] "cran-comments.md" "DESCRIPTION"      "index.md"        
-    ##  [7] "inst"             "LICENSE"          "LICENSE.md"      
-    ## [10] "man"              "NAMESPACE"        "NEWS.md"         
-    ## [13] "R"                "README.md"        "README.Rmd"      
-    ## [16] "revdep"           "rprojroot.Rproj"  "tests"           
-    ## [19] "TODO.md"          "vignettes"
+    ##  [1] "_pkgdown.yml"    "check"           "codecov.yml"    
+    ##  [4] "DESCRIPTION"     "index.md"        "inst"           
+    ##  [7] "LICENSE"         "LICENSE.md"      "man"            
+    ## [10] "NAMESPACE"       "NEWS.md"         "R"              
+    ## [13] "README.md"       "README.Rmd"      "revdep"         
+    ## [16] "rprojroot.Rproj" "tests"           "TODO.md"        
+    ## [19] "vignettes"
 
 #### Relative paths to a stable root
 
@@ -457,7 +457,7 @@ R
     ## function(..., path = ".") {
     ##     find_root_file(..., criterion = criterion, path = path)
     ##   }
-    ## <environment: 0x5f382893ff28>
+    ## <environment: 0x5dec3b91eb28>
 
 ``` r
 
@@ -492,7 +492,7 @@ F
     ## 
     ##     path(.(root), ...)
     ##   }
-    ## <environment: 0x5f382d8a4398>
+    ## <environment: 0x5dec3d5e06a8>
 
 ``` r
 

@@ -1,344 +1,31 @@
 # Changelog
 
-## rprojroot 2.1.1.9021 (2026-10-11)
+## rprojroot (development version)
 
-### Chore
+Changes since v2.1.2:
+<https://github.com/r-lib/rprojroot/compare/v2.1.2...main>
 
-- Auto-update from GitHub Actions
-  ([\#264](https://github.com/r-lib/rprojroot/issues/264)).
-
-## rprojroot 2.1.1.9020 (2026-09-27)
-
-### Chore
-
-- Auto-update from GitHub Actions
-  ([\#262](https://github.com/r-lib/rprojroot/issues/262)).
-
-- Update revdep report from revdep4 run (most, depth 1)
-  ([\#258](https://github.com/r-lib/rprojroot/issues/258)).
-
-### Continuous integration
-
-- Run coverage checks after pkgdown push.
-
-### fledge
-
-- Bump version to 2.0.4.9008
-  ([\#118](https://github.com/r-lib/rprojroot/issues/118)).
-
-## rprojroot 2.1.1.9019 (2026-09-26)
-
-### Features
-
-- New
-  [`is_targets_project()`](https://rprojroot.r-lib.org/dev/reference/criteria.md)
-  ([@mitchelloharawild](https://github.com/mitchelloharawild),
-  [\#108](https://github.com/r-lib/rprojroot/issues/108),
-  [\#146](https://github.com/r-lib/rprojroot/issues/146)).
-
-### Continuous integration
-
-- Explain ([\#149](https://github.com/r-lib/rprojroot/issues/149)).
-
-- Avoid failure in fledge workflow if no changes
-  ([\#144](https://github.com/r-lib/rprojroot/issues/144)).
-
-- Correct installation of xml2
-  ([\#150](https://github.com/r-lib/rprojroot/issues/150)).
-
-### Documentation
-
-- Drop the demo package’s roxygen2 version from the README
-  ([\#253](https://github.com/r-lib/rprojroot/issues/253)).
-
-- Break lines at meaning boundaries
-  ([\#252](https://github.com/r-lib/rprojroot/issues/252)).
-
-- Drop the branch from the coverage badge
-  ([\#251](https://github.com/r-lib/rprojroot/issues/251)).
-
-- Harmonize README and pkgdown front page rendering
-  ([\#245](https://github.com/r-lib/rprojroot/issues/245)).
-
-- Add a [`pak::pak()`](https://pak.r-lib.org/reference/pak.html)
-  development install to the README
-  ([\#244](https://github.com/r-lib/rprojroot/issues/244)).
-
-### fledge
-
-- Bump version to 2.0.4.9010
-  ([\#145](https://github.com/r-lib/rprojroot/issues/145)).
-
-- Bump version to 2.0.4.9008
-  ([\#141](https://github.com/r-lib/rprojroot/issues/141)).
-
-- Bump version to 2.0.4.9008
-  ([\#139](https://github.com/r-lib/rprojroot/issues/139)).
-
-## rprojroot 2.1.1.9018 (2026-09-13)
-
-### Chore
-
-- Remove Copilot setup steps.
-
-### Continuous integration
-
-- Correctly detect branch protection
-  ([\#117](https://github.com/r-lib/rprojroot/issues/117)).
-
-- Trigger run ([\#115](https://github.com/r-lib/rprojroot/issues/115)).
-
-### Documentation
-
-- Use `index.md`
-  ([\#114](https://github.com/r-lib/rprojroot/issues/114)).
-
-### fledge
-
-- Bump version to 2.0.4.9008
-  ([\#121](https://github.com/r-lib/rprojroot/issues/121)).
-
-- Bump version to 2.0.4.9008
-  ([\#120](https://github.com/r-lib/rprojroot/issues/120)).
-
-### Uncategorized
-
-- Fix(ci): Keep the raw name expression out of the running job’s step
-  list (cynkra/cynkratemplate#119).
-
-## rprojroot 2.1.1.9017 (2026-09-13)
-
-### Features
-
-#### ci
-
-- Align the `revdep2`, `revdep4` and `revdepx` subsystems with
-  `rigraph`.
-
-### Continuous integration
-
-- Survive an archived CRAN package, cache revdep compiles
-  ([@krlmlr](https://github.com/krlmlr),
-  [\#242](https://github.com/r-lib/rprojroot/issues/242)).
-
-### Documentation
-
-- Switch to `index.md`
-  ([\#111](https://github.com/r-lib/rprojroot/issues/111)).
-
-## rprojroot 2.1.1.9016 (2026-09-05)
+## rprojroot 2.1.2 (2026-12-14)
 
 ### Bug fixes
 
-#### ci
-
-- Backport kit fixes from `rigraph`, `duckdb-r` and `dm`.
-
-## rprojroot 2.1.1.9015 (2026-08-08)
-
-### Continuous integration
-
-- Wrap the commit status update into an action.
-
-- Route ccache through one-word compiler wrappers on Unix.
-
-- Name every step and restore the log entry `setup-pandoc` swallows.
-
-## rprojroot 2.1.1.9014 (2026-08-06)
-
-### Features
-
-- Align `is_pkgdown_project` with pkgdown \> 2.0.9.
-  ([\#104](https://github.com/r-lib/rprojroot/issues/104),
-  [\#106](https://github.com/r-lib/rprojroot/issues/106)).
-
-- Avoid warnings on Windows network drives
-  ([\#105](https://github.com/r-lib/rprojroot/issues/105)).
-
-### Continuous integration
-
-- Add sharded `revdep2` workflow.
-
-## rprojroot 2.1.1.9013 (2026-08-05)
-
-### Features
-
-- Breaking change: The `subdir` argument to
-  [`root_criterion()`](https://rprojroot.r-lib.org/dev/reference/root_criterion.md)
-  must have length one
-  ([\#84](https://github.com/r-lib/rprojroot/issues/84),
-  [\#102](https://github.com/r-lib/rprojroot/issues/102)).
-
-### Chore
-
-- Auto-update from GitHub Actions
-  ([\#236](https://github.com/r-lib/rprojroot/issues/236)).
-
-### Continuous integration
-
-- Remove unused pr-commands workflow.
+- [`find_root()`](https://rprojroot.r-lib.org/dev/reference/find_root.md),
+  [`find_root_file()`](https://rprojroot.r-lib.org/dev/reference/find_root_file.md)
+  and the `find_*_root_file()` functions now report a start `path` that
+  cannot be resolved as their own error, with the reason given by the
+  system, instead of an error from
+  [`normalizePath()`](https://rdrr.io/r/base/normalizePath.html)
+  ([\#119](https://github.com/r-lib/rprojroot/issues/119)).
 
 ### Documentation
 
-- Clarify `subdir` argument
-  ([\#103](https://github.com/r-lib/rprojroot/issues/103)).
+- The README states the goals and non-goals of the package
+  ([\#254](https://github.com/r-lib/rprojroot/issues/254)).
 
-- Fix typo ([@salim-b](https://github.com/salim-b),
-  [\#99](https://github.com/r-lib/rprojroot/issues/99)).
-
-### Breaking changes
-
-- Breaking change: The `subdir` argument to
-  [`root_criterion()`](https://rprojroot.r-lib.org/dev/reference/root_criterion.md)
-  must have length one
-  ([\#84](https://github.com/r-lib/rprojroot/issues/84),
-  [\#102](https://github.com/r-lib/rprojroot/issues/102)).
-
-## rprojroot 2.1.1.9012 (2026-07-28)
-
-### Testing
-
-- Replace mockr with
-  [`testthat::local_mocked_bindings()`](https://testthat.r-lib.org/reference/local_mocked_bindings.html)
-  ([@salim-b](https://github.com/salim-b),
-  [\#97](https://github.com/r-lib/rprojroot/issues/97)).
-
-### Uncategorized
-
-- Ci: Link the responsible workflow run in snapshot update PRs
+- New contributing guide
   ([\#96](https://github.com/r-lib/rprojroot/issues/96)).
 
-## rprojroot 2.1.1.9011 (2026-07-25)
-
-### Continuous integration
-
-- Lock down `format-suggest` egress (audit → block).
-
-## rprojroot 2.1.1.9010 (2026-07-24)
-
-### Bug fixes
-
-#### ci
-
-- Emit empty package matrix when there are no (rev)deps.
-
-## rprojroot 2.1.1.9009 (2026-07-22)
-
-### Continuous integration
-
-- Run on Ubuntu 26.04.
-
-- Align workflows with template.
-
-## rprojroot 2.1.1.9008 (2026-07-02)
-
-### Chore
-
-- Auto-update from GitHub Actions
-  ([\#230](https://github.com/r-lib/rprojroot/issues/230)).
-
-## rprojroot 2.1.1.9007 (2026-06-08)
-
-### Features
-
-- Add `is_renv_project` criterion looking for an `renv.lock` file
-  ([@gadenbuie](https://github.com/gadenbuie),
-  [\#86](https://github.com/r-lib/rprojroot/issues/86)).
-
-### Chore
-
-- Auto-update from GitHub Actions
-  ([\#228](https://github.com/r-lib/rprojroot/issues/228)).
-
-- Add ccache to `.gitignore` and `.Rbuildignore`.
-
-### Continuous integration
-
-- Update ccache-action reference.
-
-- Bump action version.
-
-- Create snapshot update PR against correct branch.
-
-- Add reference to `/apply-patch` workflow in commit message.
-
-- Clarify rationale for not deploying on schedule.
-
-- Only run fledge on pushes to main.
-
-- Tweak fledge workflow and ccache action.
-
-- Cosmetics.
-
-- Bump action versions.
-
-- Install clang-format-21.
-
-- Align fledge workflow.
-
-### Documentation
-
-- Add “Supported By Posit” badge to rprojroot website
-  ([@jeroenjanssens](https://github.com/jeroenjanssens),
-  [\#172](https://github.com/r-lib/rprojroot/issues/172)).
-
-- Compatibility with roxygen2 8.0.0.
-
-## rprojroot 2.1.1.9006 (2026-03-08)
-
-### Chore
-
-- Auto-update from GitHub Actions
-  ([\#185](https://github.com/r-lib/rprojroot/issues/185)).
-
-## rprojroot 2.1.1.9005 (2026-01-14)
-
-### Continuous integration
-
-- Fix comment ([\#183](https://github.com/r-lib/rprojroot/issues/183)).
-
-- Tweaks ([\#182](https://github.com/r-lib/rprojroot/issues/182)).
-
-- Test all R versions on branches that start with cran-
-  ([\#181](https://github.com/r-lib/rprojroot/issues/181)).
-
-## rprojroot 2.1.1.9004 (2025-11-17)
-
-### Continuous integration
-
-- Install binaries from r-universe for dev workflow
-  ([\#179](https://github.com/r-lib/rprojroot/issues/179)).
-
-## rprojroot 2.1.1.9003 (2025-11-12)
-
-### Continuous integration
-
-- Fix reviewdog and add commenting workflow
-  ([\#177](https://github.com/r-lib/rprojroot/issues/177)).
-
-## rprojroot 2.1.1.9002 (2025-11-10)
-
-### Continuous integration
-
-- Use workflows for fledge
-  ([\#175](https://github.com/r-lib/rprojroot/issues/175)).
-
-## rprojroot 2.1.1.9001 (2025-11-08)
-
-### Continuous integration
-
-- Sync ([\#173](https://github.com/r-lib/rprojroot/issues/173)).
-
-## rprojroot 2.1.1.9000 (2025-09-21)
-
-### Chore
-
-- Auto-update from GitHub Actions
-  ([\#170](https://github.com/r-lib/rprojroot/issues/170)).
-
 ## rprojroot 2.1.1 (2025-08-26)
-
-CRAN release: 2025-08-26
 
 ### Features
 
@@ -352,8 +39,6 @@ CRAN release: 2025-08-26
   ([\#161](https://github.com/r-lib/rprojroot/issues/161)).
 
 ## rprojroot 2.1.0 (2025-07-12)
-
-CRAN release: 2025-07-12
 
 ### Bug fixes
 
@@ -410,8 +95,6 @@ CRAN release: 2025-07-12
 
 ## rprojroot 2.0.4 (2023-11-05)
 
-CRAN release: 2023-11-05
-
 ### Features
 
 - Add `is_renv_project` criterion looking for an `renv.lock` file
@@ -433,8 +116,6 @@ CRAN release: 2023-11-05
 
 ## rprojroot 2.0.3 (2022-03-25)
 
-CRAN release: 2022-04-02
-
 - Add `is_pkgdown_project` root criterion looking for a `_pkgdown.yml`,
   `_pkgdown.yaml`, `pkgdown/_pkgdown.yml` and/or `inst/_pkgdown.yml`
   file ([\#79](https://github.com/r-lib/rprojroot/issues/79),
@@ -442,8 +123,6 @@ CRAN release: 2022-04-02
 - Avoid `LazyData` in `DESCRIPTION`.
 
 ## rprojroot 2.0.2 (2020-11-15)
-
-CRAN release: 2020-11-15
 
 ### Features
 
@@ -511,14 +190,10 @@ CRAN release: 2020-11-15
 
 ## rprojroot 1.3-2 (2017-12-22)
 
-CRAN release: 2018-01-03
-
 - Availability of suggested packages knitr and rmarkdown, and pandoc, is
   now checked before running the corresponding tests.
 
 ## rprojroot 1.3-1 (2017-12-18)
-
-CRAN release: 2017-12-18
 
 - Adapt to testthat 2.0.0.
 - New
@@ -534,8 +209,6 @@ CRAN release: 2017-12-18
   [@karldw](https://github.com/karldw)).
 
 ## rprojroot 1.2 (2017-01-15)
-
-CRAN release: 2017-01-16
 
 - New root criteria
   - `is_projectile_project` recognize projectile projects
@@ -559,8 +232,6 @@ CRAN release: 2017-01-16
     functions instead of a function.
 
 ## rprojroot 1.1 (2016-10-29)
-
-CRAN release: 2016-10-29
 
 - Compatibility
   - Compatible with R \>= 3.0.0 with the help of the `backports`
@@ -594,13 +265,11 @@ CRAN release: 2016-10-29
 
 ## rprojroot 1.0-2 (2016-03-28)
 
-CRAN release: 2016-03-28
-
 - Fix test that fails on Windows only on CRAN.
 
-## rprojroot 1.0 (2016-03-26)
+## rprojroot 1.0-1 (2016-03-27)
 
-CRAN release: 2016-03-26
+## rprojroot 1.0 (2016-03-26)
 
 Initial CRAN release.
 

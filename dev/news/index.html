@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">rprojroot</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">2.1.1.9021</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">2.1.2.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,280 +34,24 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9021" id="rprojroot-2119021-2026-10-11">rprojroot 2.1.1.9021 (2026-10-11)<a class="anchor" aria-label="anchor" href="#rprojroot-2119021-2026-10-11"></a></h2>
+<h2 class="pkg-version" data-toc-text="development version" id="rprojroot-development-version">rprojroot (development version)<a class="anchor" aria-label="anchor" href="#rprojroot-development-version"></a></h2>
+<p>Changes since v2.1.2: <a href="https://github.com/r-lib/rprojroot/compare/v2.1.2...main" class="external-link uri">https://github.com/r-lib/rprojroot/compare/v2.1.2...main</a></p>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.1.2" id="rprojroot-212-2026-12-14">rprojroot 2.1.2 (2026-12-14)<a class="anchor" aria-label="anchor" href="#rprojroot-212-2026-12-14"></a></h2>
 <div class="section level3">
-<h3 id="chore-2-1-1-9021">Chore<a class="anchor" aria-label="anchor" href="#chore-2-1-1-9021"></a></h3>
-<ul><li>Auto-update from GitHub Actions (<a href="https://github.com/r-lib/rprojroot/issues/264" class="external-link">#264</a>).</li>
+<h3 id="bug-fixes-2-1-2">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-2-1-2"></a></h3>
+<ul><li>
+<code><a href="../reference/find_root.html">find_root()</a></code>, <code><a href="../reference/find_root_file.html">find_root_file()</a></code> and the <code>find_*_root_file()</code> functions now report a start <code>path</code> that cannot be resolved as their own error, with the reason given by the system, instead of an error from <code><a href="https://rdrr.io/r/base/normalizePath.html" class="external-link">normalizePath()</a></code> (<a href="https://github.com/r-lib/rprojroot/issues/119" class="external-link">#119</a>).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-2-1-2">Documentation<a class="anchor" aria-label="anchor" href="#documentation-2-1-2"></a></h3>
+<ul><li><p>The README states the goals and non-goals of the package (<a href="https://github.com/r-lib/rprojroot/issues/254" class="external-link">#254</a>).</p></li>
+<li><p>New contributing guide (<a href="https://github.com/r-lib/rprojroot/issues/96" class="external-link">#96</a>).</p></li>
 </ul></div>
 </div>
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9020" id="rprojroot-2119020-2026-09-27">rprojroot 2.1.1.9020 (2026-09-27)<a class="anchor" aria-label="anchor" href="#rprojroot-2119020-2026-09-27"></a></h2>
-<div class="section level3">
-<h3 id="chore-2-1-1-9020">Chore<a class="anchor" aria-label="anchor" href="#chore-2-1-1-9020"></a></h3>
-<ul><li><p>Auto-update from GitHub Actions (<a href="https://github.com/r-lib/rprojroot/issues/262" class="external-link">#262</a>).</p></li>
-<li><p>Update revdep report from revdep4 run (most, depth 1) (<a href="https://github.com/r-lib/rprojroot/issues/258" class="external-link">#258</a>).</p></li>
-</ul></div>
-<div class="section level3">
-<h3 id="continuous-integration-2-1-1-9020">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-2-1-1-9020"></a></h3>
-<ul><li>Run coverage checks after pkgdown push.</li>
-</ul></div>
-<div class="section level3">
-<h3 id="fledge-2-1-1-9020">fledge<a class="anchor" aria-label="anchor" href="#fledge-2-1-1-9020"></a></h3>
-<ul><li>Bump version to 2.0.4.9008 (<a href="https://github.com/r-lib/rprojroot/issues/118" class="external-link">#118</a>).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9019" id="rprojroot-2119019-2026-09-26">rprojroot 2.1.1.9019 (2026-09-26)<a class="anchor" aria-label="anchor" href="#rprojroot-2119019-2026-09-26"></a></h2>
-<div class="section level3">
-<h3 id="features-2-1-1-9019">Features<a class="anchor" aria-label="anchor" href="#features-2-1-1-9019"></a></h3>
-<ul><li>New <code><a href="../reference/criteria.html">is_targets_project()</a></code> (<a href="https://github.com/mitchelloharawild" class="external-link">@mitchelloharawild</a>, <a href="https://github.com/r-lib/rprojroot/issues/108" class="external-link">#108</a>, <a href="https://github.com/r-lib/rprojroot/issues/146" class="external-link">#146</a>).</li>
-</ul></div>
-<div class="section level3">
-<h3 id="continuous-integration-2-1-1-9019">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-2-1-1-9019"></a></h3>
-<ul><li><p>Explain (<a href="https://github.com/r-lib/rprojroot/issues/149" class="external-link">#149</a>).</p></li>
-<li><p>Avoid failure in fledge workflow if no changes (<a href="https://github.com/r-lib/rprojroot/issues/144" class="external-link">#144</a>).</p></li>
-<li><p>Correct installation of xml2 (<a href="https://github.com/r-lib/rprojroot/issues/150" class="external-link">#150</a>).</p></li>
-</ul></div>
-<div class="section level3">
-<h3 id="documentation-2-1-1-9019">Documentation<a class="anchor" aria-label="anchor" href="#documentation-2-1-1-9019"></a></h3>
-<ul><li><p>Drop the demo package’s roxygen2 version from the README (<a href="https://github.com/r-lib/rprojroot/issues/253" class="external-link">#253</a>).</p></li>
-<li><p>Break lines at meaning boundaries (<a href="https://github.com/r-lib/rprojroot/issues/252" class="external-link">#252</a>).</p></li>
-<li><p>Drop the branch from the coverage badge (<a href="https://github.com/r-lib/rprojroot/issues/251" class="external-link">#251</a>).</p></li>
-<li><p>Harmonize README and pkgdown front page rendering (<a href="https://github.com/r-lib/rprojroot/issues/245" class="external-link">#245</a>).</p></li>
-<li><p>Add a <code><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak::pak()</a></code> development install to the README (<a href="https://github.com/r-lib/rprojroot/issues/244" class="external-link">#244</a>).</p></li>
-</ul></div>
-<div class="section level3">
-<h3 id="fledge-2-1-1-9019">fledge<a class="anchor" aria-label="anchor" href="#fledge-2-1-1-9019"></a></h3>
-<ul><li><p>Bump version to 2.0.4.9010 (<a href="https://github.com/r-lib/rprojroot/issues/145" class="external-link">#145</a>).</p></li>
-<li><p>Bump version to 2.0.4.9008 (<a href="https://github.com/r-lib/rprojroot/issues/141" class="external-link">#141</a>).</p></li>
-<li><p>Bump version to 2.0.4.9008 (<a href="https://github.com/r-lib/rprojroot/issues/139" class="external-link">#139</a>).</p></li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9018" id="rprojroot-2119018-2026-09-13">rprojroot 2.1.1.9018 (2026-09-13)<a class="anchor" aria-label="anchor" href="#rprojroot-2119018-2026-09-13"></a></h2>
-<div class="section level3">
-<h3 id="chore-2-1-1-9018">Chore<a class="anchor" aria-label="anchor" href="#chore-2-1-1-9018"></a></h3>
-<ul><li>Remove Copilot setup steps.</li>
-</ul></div>
-<div class="section level3">
-<h3 id="continuous-integration-2-1-1-9018">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-2-1-1-9018"></a></h3>
-<ul><li><p>Correctly detect branch protection (<a href="https://github.com/r-lib/rprojroot/issues/117" class="external-link">#117</a>).</p></li>
-<li><p>Trigger run (<a href="https://github.com/r-lib/rprojroot/issues/115" class="external-link">#115</a>).</p></li>
-</ul></div>
-<div class="section level3">
-<h3 id="documentation-2-1-1-9018">Documentation<a class="anchor" aria-label="anchor" href="#documentation-2-1-1-9018"></a></h3>
-<ul><li>Use <code>index.md</code> (<a href="https://github.com/r-lib/rprojroot/issues/114" class="external-link">#114</a>).</li>
-</ul></div>
-<div class="section level3">
-<h3 id="fledge-2-1-1-9018">fledge<a class="anchor" aria-label="anchor" href="#fledge-2-1-1-9018"></a></h3>
-<ul><li><p>Bump version to 2.0.4.9008 (<a href="https://github.com/r-lib/rprojroot/issues/121" class="external-link">#121</a>).</p></li>
-<li><p>Bump version to 2.0.4.9008 (<a href="https://github.com/r-lib/rprojroot/issues/120" class="external-link">#120</a>).</p></li>
-</ul></div>
-<div class="section level3">
-<h3 id="uncategorized-2-1-1-9018">Uncategorized<a class="anchor" aria-label="anchor" href="#uncategorized-2-1-1-9018"></a></h3>
-<ul><li>Fix(ci): Keep the raw name expression out of the running job’s step list (cynkra/cynkratemplate#119).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9017" id="rprojroot-2119017-2026-09-13">rprojroot 2.1.1.9017 (2026-09-13)<a class="anchor" aria-label="anchor" href="#rprojroot-2119017-2026-09-13"></a></h2>
-<div class="section level3">
-<h3 id="features-2-1-1-9017">Features<a class="anchor" aria-label="anchor" href="#features-2-1-1-9017"></a></h3>
-<div class="section level4">
-<h4 id="ci-2-1-1-9017">ci<a class="anchor" aria-label="anchor" href="#ci-2-1-1-9017"></a></h4>
-<ul><li>Align the <code>revdep2</code>, <code>revdep4</code> and <code>revdepx</code> subsystems with <code>rigraph</code>.</li>
-</ul></div>
-</div>
-<div class="section level3">
-<h3 id="continuous-integration-2-1-1-9017">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-2-1-1-9017"></a></h3>
-<ul><li>Survive an archived CRAN package, cache revdep compiles (<a href="https://github.com/krlmlr" class="external-link">@krlmlr</a>, <a href="https://github.com/r-lib/rprojroot/issues/242" class="external-link">#242</a>).</li>
-</ul></div>
-<div class="section level3">
-<h3 id="documentation-2-1-1-9017">Documentation<a class="anchor" aria-label="anchor" href="#documentation-2-1-1-9017"></a></h3>
-<ul><li>Switch to <code>index.md</code> (<a href="https://github.com/r-lib/rprojroot/issues/111" class="external-link">#111</a>).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9016" id="rprojroot-2119016-2026-09-05">rprojroot 2.1.1.9016 (2026-09-05)<a class="anchor" aria-label="anchor" href="#rprojroot-2119016-2026-09-05"></a></h2>
-<div class="section level3">
-<h3 id="bug-fixes-2-1-1-9016">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-2-1-1-9016"></a></h3>
-<div class="section level4">
-<h4 id="ci-2-1-1-9016">ci<a class="anchor" aria-label="anchor" href="#ci-2-1-1-9016"></a></h4>
-<ul><li>Backport kit fixes from <code>rigraph</code>, <code>duckdb-r</code> and <code>dm</code>.</li>
-</ul></div>
-</div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9015" id="rprojroot-2119015-2026-08-08">rprojroot 2.1.1.9015 (2026-08-08)<a class="anchor" aria-label="anchor" href="#rprojroot-2119015-2026-08-08"></a></h2>
-<div class="section level3">
-<h3 id="continuous-integration-2-1-1-9015">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-2-1-1-9015"></a></h3>
-<ul><li><p>Wrap the commit status update into an action.</p></li>
-<li><p>Route ccache through one-word compiler wrappers on Unix.</p></li>
-<li><p>Name every step and restore the log entry <code>setup-pandoc</code> swallows.</p></li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9014" id="rprojroot-2119014-2026-08-06">rprojroot 2.1.1.9014 (2026-08-06)<a class="anchor" aria-label="anchor" href="#rprojroot-2119014-2026-08-06"></a></h2>
-<div class="section level3">
-<h3 id="features-2-1-1-9014">Features<a class="anchor" aria-label="anchor" href="#features-2-1-1-9014"></a></h3>
-<ul><li><p>Align <code>is_pkgdown_project</code> with pkgdown &gt; 2.0.9. (<a href="https://github.com/r-lib/rprojroot/issues/104" class="external-link">#104</a>, <a href="https://github.com/r-lib/rprojroot/issues/106" class="external-link">#106</a>).</p></li>
-<li><p>Avoid warnings on Windows network drives (<a href="https://github.com/r-lib/rprojroot/issues/105" class="external-link">#105</a>).</p></li>
-</ul></div>
-<div class="section level3">
-<h3 id="continuous-integration-2-1-1-9014">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-2-1-1-9014"></a></h3>
-<ul><li>Add sharded <code>revdep2</code> workflow.</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9013" id="rprojroot-2119013-2026-08-05">rprojroot 2.1.1.9013 (2026-08-05)<a class="anchor" aria-label="anchor" href="#rprojroot-2119013-2026-08-05"></a></h2>
-<div class="section level3">
-<h3 id="features-2-1-1-9013">Features<a class="anchor" aria-label="anchor" href="#features-2-1-1-9013"></a></h3>
-<ul><li>Breaking change: The <code>subdir</code> argument to <code><a href="../reference/root_criterion.html">root_criterion()</a></code> must have length one (<a href="https://github.com/r-lib/rprojroot/issues/84" class="external-link">#84</a>, <a href="https://github.com/r-lib/rprojroot/issues/102" class="external-link">#102</a>).</li>
-</ul></div>
-<div class="section level3">
-<h3 id="chore-2-1-1-9013">Chore<a class="anchor" aria-label="anchor" href="#chore-2-1-1-9013"></a></h3>
-<ul><li>Auto-update from GitHub Actions (<a href="https://github.com/r-lib/rprojroot/issues/236" class="external-link">#236</a>).</li>
-</ul></div>
-<div class="section level3">
-<h3 id="continuous-integration-2-1-1-9013">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-2-1-1-9013"></a></h3>
-<ul><li>Remove unused pr-commands workflow.</li>
-</ul></div>
-<div class="section level3">
-<h3 id="documentation-2-1-1-9013">Documentation<a class="anchor" aria-label="anchor" href="#documentation-2-1-1-9013"></a></h3>
-<ul><li><p>Clarify <code>subdir</code> argument (<a href="https://github.com/r-lib/rprojroot/issues/103" class="external-link">#103</a>).</p></li>
-<li><p>Fix typo (<a href="https://github.com/salim-b" class="external-link">@salim-b</a>, <a href="https://github.com/r-lib/rprojroot/issues/99" class="external-link">#99</a>).</p></li>
-</ul></div>
-<div class="section level3">
-<h3 id="breaking-changes-2-1-1-9013">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-2-1-1-9013"></a></h3>
-<ul><li>Breaking change: The <code>subdir</code> argument to <code><a href="../reference/root_criterion.html">root_criterion()</a></code> must have length one (<a href="https://github.com/r-lib/rprojroot/issues/84" class="external-link">#84</a>, <a href="https://github.com/r-lib/rprojroot/issues/102" class="external-link">#102</a>).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9012" id="rprojroot-2119012-2026-07-28">rprojroot 2.1.1.9012 (2026-07-28)<a class="anchor" aria-label="anchor" href="#rprojroot-2119012-2026-07-28"></a></h2>
-<div class="section level3">
-<h3 id="testing-2-1-1-9012">Testing<a class="anchor" aria-label="anchor" href="#testing-2-1-1-9012"></a></h3>
-<ul><li>Replace mockr with <code><a href="https://testthat.r-lib.org/reference/local_mocked_bindings.html" class="external-link">testthat::local_mocked_bindings()</a></code> (<a href="https://github.com/salim-b" class="external-link">@salim-b</a>, <a href="https://github.com/r-lib/rprojroot/issues/97" class="external-link">#97</a>).</li>
-</ul></div>
-<div class="section level3">
-<h3 id="uncategorized-2-1-1-9012">Uncategorized<a class="anchor" aria-label="anchor" href="#uncategorized-2-1-1-9012"></a></h3>
-<ul><li>Ci: Link the responsible workflow run in snapshot update PRs (<a href="https://github.com/r-lib/rprojroot/issues/96" class="external-link">#96</a>).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9011" id="rprojroot-2119011-2026-07-25">rprojroot 2.1.1.9011 (2026-07-25)<a class="anchor" aria-label="anchor" href="#rprojroot-2119011-2026-07-25"></a></h2>
-<div class="section level3">
-<h3 id="continuous-integration-2-1-1-9011">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-2-1-1-9011"></a></h3>
-<ul><li>Lock down <code>format-suggest</code> egress (audit → block).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9010" id="rprojroot-2119010-2026-07-24">rprojroot 2.1.1.9010 (2026-07-24)<a class="anchor" aria-label="anchor" href="#rprojroot-2119010-2026-07-24"></a></h2>
-<div class="section level3">
-<h3 id="bug-fixes-2-1-1-9010">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-2-1-1-9010"></a></h3>
-<div class="section level4">
-<h4 id="ci-2-1-1-9010">ci<a class="anchor" aria-label="anchor" href="#ci-2-1-1-9010"></a></h4>
-<ul><li>Emit empty package matrix when there are no (rev)deps.</li>
-</ul></div>
-</div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9009" id="rprojroot-2119009-2026-07-22">rprojroot 2.1.1.9009 (2026-07-22)<a class="anchor" aria-label="anchor" href="#rprojroot-2119009-2026-07-22"></a></h2>
-<div class="section level3">
-<h3 id="continuous-integration-2-1-1-9009">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-2-1-1-9009"></a></h3>
-<ul><li><p>Run on Ubuntu 26.04.</p></li>
-<li><p>Align workflows with template.</p></li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9008" id="rprojroot-2119008-2026-07-02">rprojroot 2.1.1.9008 (2026-07-02)<a class="anchor" aria-label="anchor" href="#rprojroot-2119008-2026-07-02"></a></h2>
-<div class="section level3">
-<h3 id="chore-2-1-1-9008">Chore<a class="anchor" aria-label="anchor" href="#chore-2-1-1-9008"></a></h3>
-<ul><li>Auto-update from GitHub Actions (<a href="https://github.com/r-lib/rprojroot/issues/230" class="external-link">#230</a>).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9007" id="rprojroot-2119007-2026-06-08">rprojroot 2.1.1.9007 (2026-06-08)<a class="anchor" aria-label="anchor" href="#rprojroot-2119007-2026-06-08"></a></h2>
-<div class="section level3">
-<h3 id="features-2-1-1-9007">Features<a class="anchor" aria-label="anchor" href="#features-2-1-1-9007"></a></h3>
-<ul><li>Add <code>is_renv_project</code> criterion looking for an <code>renv.lock</code> file (<a href="https://github.com/gadenbuie" class="external-link">@gadenbuie</a>, <a href="https://github.com/r-lib/rprojroot/issues/86" class="external-link">#86</a>).</li>
-</ul></div>
-<div class="section level3">
-<h3 id="chore-2-1-1-9007">Chore<a class="anchor" aria-label="anchor" href="#chore-2-1-1-9007"></a></h3>
-<ul><li><p>Auto-update from GitHub Actions (<a href="https://github.com/r-lib/rprojroot/issues/228" class="external-link">#228</a>).</p></li>
-<li><p>Add ccache to <code>.gitignore</code> and <code>.Rbuildignore</code>.</p></li>
-</ul></div>
-<div class="section level3">
-<h3 id="continuous-integration-2-1-1-9007">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-2-1-1-9007"></a></h3>
-<ul><li><p>Update ccache-action reference.</p></li>
-<li><p>Bump action version.</p></li>
-<li><p>Create snapshot update PR against correct branch.</p></li>
-<li><p>Add reference to <code>/apply-patch</code> workflow in commit message.</p></li>
-<li><p>Clarify rationale for not deploying on schedule.</p></li>
-<li><p>Only run fledge on pushes to main.</p></li>
-<li><p>Tweak fledge workflow and ccache action.</p></li>
-<li><p>Cosmetics.</p></li>
-<li><p>Bump action versions.</p></li>
-<li><p>Install clang-format-21.</p></li>
-<li><p>Align fledge workflow.</p></li>
-</ul></div>
-<div class="section level3">
-<h3 id="documentation-2-1-1-9007">Documentation<a class="anchor" aria-label="anchor" href="#documentation-2-1-1-9007"></a></h3>
-<ul><li><p>Add “Supported By Posit” badge to rprojroot website (<a href="https://github.com/jeroenjanssens" class="external-link">@jeroenjanssens</a>, <a href="https://github.com/r-lib/rprojroot/issues/172" class="external-link">#172</a>).</p></li>
-<li><p>Compatibility with roxygen2 8.0.0.</p></li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9006" id="rprojroot-2119006-2026-03-08">rprojroot 2.1.1.9006 (2026-03-08)<a class="anchor" aria-label="anchor" href="#rprojroot-2119006-2026-03-08"></a></h2>
-<div class="section level3">
-<h3 id="chore-2-1-1-9006">Chore<a class="anchor" aria-label="anchor" href="#chore-2-1-1-9006"></a></h3>
-<ul><li>Auto-update from GitHub Actions (<a href="https://github.com/r-lib/rprojroot/issues/185" class="external-link">#185</a>).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9005" id="rprojroot-2119005-2026-01-14">rprojroot 2.1.1.9005 (2026-01-14)<a class="anchor" aria-label="anchor" href="#rprojroot-2119005-2026-01-14"></a></h2>
-<div class="section level3">
-<h3 id="continuous-integration-2-1-1-9005">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-2-1-1-9005"></a></h3>
-<ul><li><p>Fix comment (<a href="https://github.com/r-lib/rprojroot/issues/183" class="external-link">#183</a>).</p></li>
-<li><p>Tweaks (<a href="https://github.com/r-lib/rprojroot/issues/182" class="external-link">#182</a>).</p></li>
-<li><p>Test all R versions on branches that start with cran- (<a href="https://github.com/r-lib/rprojroot/issues/181" class="external-link">#181</a>).</p></li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9004" id="rprojroot-2119004-2025-11-17">rprojroot 2.1.1.9004 (2025-11-17)<a class="anchor" aria-label="anchor" href="#rprojroot-2119004-2025-11-17"></a></h2>
-<div class="section level3">
-<h3 id="continuous-integration-2-1-1-9004">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-2-1-1-9004"></a></h3>
-<ul><li>Install binaries from r-universe for dev workflow (<a href="https://github.com/r-lib/rprojroot/issues/179" class="external-link">#179</a>).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9003" id="rprojroot-2119003-2025-11-12">rprojroot 2.1.1.9003 (2025-11-12)<a class="anchor" aria-label="anchor" href="#rprojroot-2119003-2025-11-12"></a></h2>
-<div class="section level3">
-<h3 id="continuous-integration-2-1-1-9003">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-2-1-1-9003"></a></h3>
-<ul><li>Fix reviewdog and add commenting workflow (<a href="https://github.com/r-lib/rprojroot/issues/177" class="external-link">#177</a>).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9002" id="rprojroot-2119002-2025-11-10">rprojroot 2.1.1.9002 (2025-11-10)<a class="anchor" aria-label="anchor" href="#rprojroot-2119002-2025-11-10"></a></h2>
-<div class="section level3">
-<h3 id="continuous-integration-2-1-1-9002">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-2-1-1-9002"></a></h3>
-<ul><li>Use workflows for fledge (<a href="https://github.com/r-lib/rprojroot/issues/175" class="external-link">#175</a>).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9001" id="rprojroot-2119001-2025-11-08">rprojroot 2.1.1.9001 (2025-11-08)<a class="anchor" aria-label="anchor" href="#rprojroot-2119001-2025-11-08"></a></h2>
-<div class="section level3">
-<h3 id="continuous-integration-2-1-1-9001">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-2-1-1-9001"></a></h3>
-<ul><li>Sync (<a href="https://github.com/r-lib/rprojroot/issues/173" class="external-link">#173</a>).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1.9000" id="rprojroot-2119000-2025-09-21">rprojroot 2.1.1.9000 (2025-09-21)<a class="anchor" aria-label="anchor" href="#rprojroot-2119000-2025-09-21"></a></h2>
-<div class="section level3">
-<h3 id="chore-2-1-1-9000">Chore<a class="anchor" aria-label="anchor" href="#chore-2-1-1-9000"></a></h3>
-<ul><li>Auto-update from GitHub Actions (<a href="https://github.com/r-lib/rprojroot/issues/170" class="external-link">#170</a>).</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1" id="rprojroot-211-2025-08-26">rprojroot 2.1.1 (2025-08-26)<a class="anchor" aria-label="anchor" href="#rprojroot-211-2025-08-26"></a></h2><p class="text-muted">CRAN release: 2025-08-26</p>
+<h2 class="pkg-version" data-toc-text="2.1.1" id="rprojroot-211-2025-08-26">rprojroot 2.1.1 (2025-08-26)<a class="anchor" aria-label="anchor" href="#rprojroot-211-2025-08-26"></a></h2>
 <div class="section level3">
 <h3 id="features-2-1-1">Features<a class="anchor" aria-label="anchor" href="#features-2-1-1"></a></h3>
 <ul><li>
@@ -319,7 +63,7 @@
 </ul></div>
 </div>
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.0" id="rprojroot-210-2025-07-12">rprojroot 2.1.0 (2025-07-12)<a class="anchor" aria-label="anchor" href="#rprojroot-210-2025-07-12"></a></h2><p class="text-muted">CRAN release: 2025-07-12</p>
+<h2 class="pkg-version" data-toc-text="2.1.0" id="rprojroot-210-2025-07-12">rprojroot 2.1.0 (2025-07-12)<a class="anchor" aria-label="anchor" href="#rprojroot-210-2025-07-12"></a></h2>
 <div class="section level3">
 <h3 id="bug-fixes-2-1-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-2-1-0"></a></h3>
 <ul><li>Fix example for <code><a href="../reference/find_root.html">find_root()</a></code> (<a href="https://github.com/salim-b" class="external-link">@salim-b</a>, <a href="https://github.com/r-lib/rprojroot/issues/98" class="external-link">#98</a>).</li>
@@ -348,7 +92,7 @@
 </ul></div>
 </div>
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.0.4" id="rprojroot-204-2023-11-05">rprojroot 2.0.4 (2023-11-05)<a class="anchor" aria-label="anchor" href="#rprojroot-204-2023-11-05"></a></h2><p class="text-muted">CRAN release: 2023-11-05</p>
+<h2 class="pkg-version" data-toc-text="2.0.4" id="rprojroot-204-2023-11-05">rprojroot 2.0.4 (2023-11-05)<a class="anchor" aria-label="anchor" href="#rprojroot-204-2023-11-05"></a></h2>
 <div class="section level3">
 <h3 id="features-2-0-4">Features<a class="anchor" aria-label="anchor" href="#features-2-0-4"></a></h3>
 <ul><li>Add <code>is_renv_project</code> criterion looking for an <code>renv.lock</code> file (<a href="https://github.com/gadenbuie" class="external-link">@gadenbuie</a>, <a href="https://github.com/r-lib/rprojroot/issues/86" class="external-link">#86</a>).</li>
@@ -364,12 +108,12 @@
 </ul></div>
 </div>
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.0.3" id="rprojroot-203-2022-03-25">rprojroot 2.0.3 (2022-03-25)<a class="anchor" aria-label="anchor" href="#rprojroot-203-2022-03-25"></a></h2><p class="text-muted">CRAN release: 2022-04-02</p>
+<h2 class="pkg-version" data-toc-text="2.0.3" id="rprojroot-203-2022-03-25">rprojroot 2.0.3 (2022-03-25)<a class="anchor" aria-label="anchor" href="#rprojroot-203-2022-03-25"></a></h2>
 <ul><li>Add <code>is_pkgdown_project</code> root criterion looking for a <code>_pkgdown.yml</code>, <code>_pkgdown.yaml</code>, <code>pkgdown/_pkgdown.yml</code> and/or <code>inst/_pkgdown.yml</code> file (<a href="https://github.com/r-lib/rprojroot/issues/79" class="external-link">#79</a>, <a href="https://github.com/salim-b" class="external-link">@salim-b</a>).</li>
 <li>Avoid <code>LazyData</code> in <code>DESCRIPTION</code>.</li>
 </ul></div>
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.0.2" id="rprojroot-202-2020-11-15">rprojroot 2.0.2 (2020-11-15)<a class="anchor" aria-label="anchor" href="#rprojroot-202-2020-11-15"></a></h2><p class="text-muted">CRAN release: 2020-11-15</p>
+<h2 class="pkg-version" data-toc-text="2.0.2" id="rprojroot-202-2020-11-15">rprojroot 2.0.2 (2020-11-15)<a class="anchor" aria-label="anchor" href="#rprojroot-202-2020-11-15"></a></h2>
 <div class="section level3">
 <h3 id="features-2-0-2">Features<a class="anchor" aria-label="anchor" href="#features-2-0-2"></a></h3>
 <ul><li>In <code><a href="../reference/find_root_file.html">find_root_file()</a></code>, if the first path component is already an absolute path, the path is returned unchanged without referring to the root. This allows using both root-relative and absolute paths in <code>here::here()</code>. Mixing root-relative and absolute paths in the same call returns an error (<a href="https://github.com/r-lib/rprojroot/issues/59" class="external-link">#59</a>).</li>
@@ -406,18 +150,18 @@
 </ul></div>
 </div>
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.3-2" id="rprojroot-13-2-2017-12-22">rprojroot 1.3-2 (2017-12-22)<a class="anchor" aria-label="anchor" href="#rprojroot-13-2-2017-12-22"></a></h2><p class="text-muted">CRAN release: 2018-01-03</p>
+<h2 class="pkg-version" data-toc-text="1.3-2" id="rprojroot-13-2-2017-12-22">rprojroot 1.3-2 (2017-12-22)<a class="anchor" aria-label="anchor" href="#rprojroot-13-2-2017-12-22"></a></h2>
 <ul><li>Availability of suggested packages knitr and rmarkdown, and pandoc, is now checked before running the corresponding tests.</li>
 </ul></div>
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.3-1" id="rprojroot-13-1-2017-12-18">rprojroot 1.3-1 (2017-12-18)<a class="anchor" aria-label="anchor" href="#rprojroot-13-1-2017-12-18"></a></h2><p class="text-muted">CRAN release: 2017-12-18</p>
+<h2 class="pkg-version" data-toc-text="1.3-1" id="rprojroot-13-1-2017-12-18">rprojroot 1.3-1 (2017-12-18)<a class="anchor" aria-label="anchor" href="#rprojroot-13-1-2017-12-18"></a></h2>
 <ul><li>Adapt to testthat 2.0.0.</li>
 <li>New <code><a href="../reference/thisfile.html">thisfile()</a></code>, moved from kimisc (<a href="https://github.com/r-lib/rprojroot/issues/8" class="external-link">#8</a>).</li>
 <li>Add more examples to vignette (<a href="https://github.com/r-lib/rprojroot/issues/26" class="external-link">#26</a>, <a href="https://github.com/BarkleyBG" class="external-link">@BarkleyBG</a>).</li>
 <li>Detect <code>.git</code> directories created with <code>git clone --separate-git-dir=...</code> (<a href="https://github.com/r-lib/rprojroot/issues/24" class="external-link">#24</a>, <a href="https://github.com/karldw" class="external-link">@karldw</a>).</li>
 </ul></div>
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.2" id="rprojroot-12-2017-01-15">rprojroot 1.2 (2017-01-15)<a class="anchor" aria-label="anchor" href="#rprojroot-12-2017-01-15"></a></h2><p class="text-muted">CRAN release: 2017-01-16</p>
+<h2 class="pkg-version" data-toc-text="1.2" id="rprojroot-12-2017-01-15">rprojroot 1.2 (2017-01-15)<a class="anchor" aria-label="anchor" href="#rprojroot-12-2017-01-15"></a></h2>
 <ul><li>New root criteria
 <ul><li>
 <code>is_projectile_project</code> recognize projectile projects (<a href="https://github.com/r-lib/rprojroot/issues/21" class="external-link">#21</a>).</li>
@@ -439,7 +183,7 @@
 </ul></li>
 </ul></div>
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.1" id="rprojroot-11-2016-10-29">rprojroot 1.1 (2016-10-29)<a class="anchor" aria-label="anchor" href="#rprojroot-11-2016-10-29"></a></h2><p class="text-muted">CRAN release: 2016-10-29</p>
+<h2 class="pkg-version" data-toc-text="1.1" id="rprojroot-11-2016-10-29">rprojroot 1.1 (2016-10-29)<a class="anchor" aria-label="anchor" href="#rprojroot-11-2016-10-29"></a></h2>
 <ul><li>Compatibility
 <ul><li>Compatible with R &gt;= 3.0.0 with the help of the <code>backports</code> package.</li>
 </ul></li>
@@ -466,11 +210,14 @@
 </ul></li>
 </ul></div>
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.0-2" id="rprojroot-10-2-2016-03-28">rprojroot 1.0-2 (2016-03-28)<a class="anchor" aria-label="anchor" href="#rprojroot-10-2-2016-03-28"></a></h2><p class="text-muted">CRAN release: 2016-03-28</p>
+<h2 class="pkg-version" data-toc-text="1.0-2" id="rprojroot-10-2-2016-03-28">rprojroot 1.0-2 (2016-03-28)<a class="anchor" aria-label="anchor" href="#rprojroot-10-2-2016-03-28"></a></h2>
 <ul><li>Fix test that fails on Windows only on CRAN.</li>
 </ul></div>
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.0" id="rprojroot-10-2016-03-26">rprojroot 1.0 (2016-03-26)<a class="anchor" aria-label="anchor" href="#rprojroot-10-2016-03-26"></a></h2><p class="text-muted">CRAN release: 2016-03-26</p>
+<h2 class="pkg-version" data-toc-text="1.0-1" id="rprojroot-10-1-2016-03-27">rprojroot 1.0-1 (2016-03-27)<a class="anchor" aria-label="anchor" href="#rprojroot-10-1-2016-03-27"></a></h2>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0" id="rprojroot-10-2016-03-26">rprojroot 1.0 (2016-03-26)<a class="anchor" aria-label="anchor" href="#rprojroot-10-2016-03-26"></a></h2>
 <p>Initial CRAN release.</p>
 <ul><li>S3 class <code>root_criterion</code>:
 <ul><li>Member functions: <code>find_file()</code> and <code>make_fix_file()</code>
