@@ -9,6 +9,19 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
+```{r setup, include = FALSE}
+# The code in this vignette needs withr, a suggested package
+has_withr <- requireNamespace("withr", quietly = TRUE)
+knitr::opts_chunk$set(eval = has_withr)
+```
+
+```{r no-withr, eval = !has_withr, echo = FALSE, results = "asis"}
+cat(
+  "**Note:** The code in this vignette was not evaluated,",
+  "because the withr package is not installed.\n"
+)
+```
+
 The *rprojroot* package solves a seemingly trivial but annoying problem that occurs sooner or later in any largish project:
 How to find files in subdirectories?
 Ideally, file paths are relative to the *project root*.
@@ -241,7 +254,7 @@ as_root_criterion("DESCRIPTION")
 ```
 
 The return value of these functions can be stored and reused;
-in fact, the package provides `r length(criteria)` such criteria:
+in fact, the package provides `r if (has_withr) length(criteria) else "several"` such criteria:
 
 ```{r}
 criteria
@@ -304,7 +317,7 @@ R()
 We can also create a function
 that computes a path relative to the root *at creation time*.
 
-```{r eval = (Sys.getenv("IN_PKGDOWN") != "")}
+```{r eval = has_withr && (Sys.getenv("IN_PKGDOWN") != "")}
 # Define a function that computes file paths below the current root
 F <- is_r_package$make_fix_file()
 F
@@ -319,7 +332,7 @@ because it *fixes* the project directory when `$make_fix_file()` is called, inst
 
 This function can be used even if we later change the working directory to somewhere outside the project:
 
-```{r eval = (Sys.getenv("IN_PKGDOWN") != "")}
+```{r eval = has_withr && (Sys.getenv("IN_PKGDOWN") != "")}
 # Print the size of the namespace file, working directory outside the project
 withr::with_dir(
   "../..",

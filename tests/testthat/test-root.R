@@ -299,6 +299,122 @@ test_that("finds root", {
   )
 })
 
+test_that("missing start path is reported by the function called", {
+  path <- file.path(tempfile("rprojroot"), "definitelynot")
+  reason <- tryCatch(
+    normalizePath(path, winslash = "/", mustWork = TRUE),
+    error = conditionMessage
+  )
+  msg <- paste0("Can't resolve `path`: ", reason)
+
+  expect_call <- function(code, fun) {
+    cnd <- tryCatch(code, error = identity)
+    expect_s3_class(cnd, "simpleError")
+    expect_identical(conditionMessage(cnd), msg)
+    expect_identical(deparse(conditionCall(cnd)[[1]]), fun)
+  }
+
+  expect_call(
+    find_root(is_r_package, path = path),
+    "find_root"
+  )
+  expect_call(
+    find_root_file("a", criterion = is_r_package, path = path),
+    "find_root_file"
+  )
+  expect_call(
+    find_package_root_file("DESCRIPTION", path = path),
+    "find_package_root_file"
+  )
+  expect_call(
+    is_r_package$find_file("a", path = path),
+    "is_r_package$find_file"
+  )
+  expect_call(
+    is_r_package$make_fix_file(path),
+    "is_r_package$make_fix_file"
+  )
+  expect_call(
+    has_file("a")$find_file(path = path),
+    "has_file(\"a\")$find_file"
+  )
+})
+
+test_that("missing start path is reported from a wrapper", {
+  path <- file.path(tempfile("rprojroot"), "definitelynot")
+  # A function outside the package, wherever this block is run from
+  wrapper <- function(path) {
+    rprojroot::find_package_root_file("DESCRIPTION", path = path)
+  }
+  environment(wrapper) <- globalenv()
+
+  cnd <- tryCatch(wrapper(path), error = identity)
+  expect_identical(
+    deparse(conditionCall(cnd)[[1]]),
+    "rprojroot::find_package_root_file"
+  )
+})
+
+test_that("inaccessible start path keeps the reason given by the system", {
+  top <- tempfile("rprojroot")
+  path <- file.path(top, "a", "b")
+  dir.create(path, recursive = TRUE)
+  Sys.chmod(file.path(top, "a"), "000")
+  on.exit({
+    Sys.chmod(file.path(top, "a"), "700")
+    unlink(top, recursive = TRUE)
+  })
+
+  reason <- tryCatch(
+    normalizePath(path, winslash = "/", mustWork = TRUE),
+    error = conditionMessage
+  )
+  # Windows, or running as root: permissions are not enforced
+  skip_if(file.exists(path), "Can't deny access")
+
+  cnd <- tryCatch(find_root(is_r_package, path = path), error = identity)
+  expect_s3_class(cnd, "simpleError")
+  expect_identical(
+    conditionMessage(cnd),
+    paste0("Can't resolve `path`: ", reason)
+  )
+  expect_identical(deparse(conditionCall(cnd)[[1]]), "find_root")
+})
+
+test_that("errors from evaluating `path` are passed on unchanged", {
+  cnd <- tryCatch(
+    find_root(
+      is_r_package,
+      path = stop(structure(
+        class = c("foo", "error", "condition"),
+        list(message = "custom", call = NULL)
+      ))
+    ),
+    error = identity
+  )
+  expect_s3_class(cnd, "foo")
+  expect_identical(conditionMessage(cnd), "custom")
+
+  cnd <- tryCatch(
+    find_package_root_file("DESCRIPTION", path = stop(structure(
+      class = c("foo", "error", "condition"),
+      list(message = "custom", call = NULL)
+    ))),
+    error = identity
+  )
+  expect_s3_class(cnd, "foo")
+})
+
+test_that("other start path failures are errors, too", {
+  expect_error(find_root(is_r_package, path = 1), "Can't resolve `path`: ", fixed = TRUE)
+  expect_error(find_root(is_r_package, path = NA_character_), "Can't resolve `path`: ", fixed = TRUE)
+  expect_error(
+    find_root(is_r_package, path = c(".", "definitelynot")),
+    "Can't resolve `path`: ",
+    fixed = TRUE
+  )
+})
+
 test_that("stops if depth reached", {
   find_root_mocked <- find_root
   mock_env <- new.env()

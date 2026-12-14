@@ -115,7 +115,16 @@ find_root <- function(criterion, path = ".") {
 .MAX_DEPTH <- 100L
 
 get_start_path <- function(path, subdirs) {
-  path <- normalizePath(path, winslash = "/", mustWork = TRUE)
+  # Errors from evaluating the caller's `path` are not ours to replace
+  force(path)
+  start_path <- tryCatch(
+    normalizePath(path, winslash = "/", mustWork = TRUE),
+    error = identity
+  )
+  if (inherits(start_path, "error")) {
+    stop_start_path(start_path)
+  }
+  path <- start_path
 
   for (subdir in subdirs) {
     subdir_path <- file.path(path, subdir)
@@ -125,6 +134,29 @@ get_start_path <- function(path, subdirs) {
   }
 
   path
+}
+
+# Reports a failure to normalize the start path
+# as coming from the function the user called, not from normalizePath().
+# The reason given by the system is kept as is: the path may be missing,
+# inaccessible, or not a path at all.
+stop_start_path <- function(cnd) {
+  message <- paste0("Can't resolve `path`: ", conditionMessage(cnd))
+  stop(simpleError(message, user_call()))
+}
+
+# The call to the outermost function on the call stack that belongs to this package,
+# i.e., the function the user called
+user_call <- function() {
+  ns <- topenv()
+  for (i in seq_len(sys.nframe())) {
+    env <- environment(sys.function(i))
+    if (!is.null(env) && identical(topenv(env), ns)) {
+      return(sys.call(i))
+    }
+  }
+
+  NULL
 }
 
 # Borrowed from devtools

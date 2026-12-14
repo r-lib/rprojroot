@@ -1,7 +1,6 @@
 ^rprojroot\.Rproj$
 ^\.Rproj\.user$
 ^\.gitignore$
-^cran-comments\.md$
 ^docs$
 ^_pkgdown\.yml$
 ^revdep$
