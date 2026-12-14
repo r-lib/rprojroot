@@ -11,9 +11,8 @@ is_root_criterion <- function(x) {
 as_root_criterion <- function(x) UseMethod("as_root_criterion", x)
 
 #' @details
-#' The `as_root_criterion()` function accepts objects of class
-#' `root_criterion`, and character values; the latter will be
-#' converted to criteria using `has_file`.
+#' The `as_root_criterion()` function accepts objects of class `root_criterion`, and character values;
+#' the latter will be converted to criteria using `has_file`.
 #'
 #' @rdname root_criterion
 #' @export
@@ -47,9 +46,8 @@ print.root_criterion <- function(x, ...) {
 
 #' @export
 #' @rdname root_criterion
-#' @details Root criteria can be combined with the `|` operator. The result is a
-#'   composite root criterion that requires either of the original criteria to
-#'   match.
+#' @details Root criteria can be combined with the `|` operator.
+#'   The result is a composite root criterion that requires either of the original criteria to match.
 #' @param y `[object]`\cr
 #'   An object.
 `|.root_criterion` <- function(x, y) {
@@ -65,11 +63,10 @@ print.root_criterion <- function(x, ...) {
 #'
 #' A \emph{root} is defined as a directory that contains a regular file
 #' whose name matches a given pattern and which optionally contains a given text.
-#' The search for a root starts at a given directory (the working directory
-#' by default), and proceeds up the directory hierarchy.
+#' The search for a root starts at a given directory (the working directory by default),
+#' and proceeds up the directory hierarchy.
 #'
-#' Starting from the working directory, the `find_root()` function searches
-#' for the root.
+#' Starting from the working directory, the `find_root()` function searches for the root.
 #' If a root is found, the `...` arguments are used to construct a path;
 #' thus, if no extra arguments are given, the root is returned.
 #' If no root is found, an error is thrown.
@@ -118,7 +115,16 @@ find_root <- function(criterion, path = ".") {
 .MAX_DEPTH <- 100L
 
 get_start_path <- function(path, subdirs) {
-  path <- normalizePath(path, winslash = "/", mustWork = TRUE)
+  # Errors from evaluating the caller's `path` are not ours to replace
+  force(path)
+  start_path <- tryCatch(
+    normalizePath(path, winslash = "/", mustWork = TRUE),
+    error = identity
+  )
+  if (inherits(start_path, "error")) {
+    stop_start_path(start_path)
+  }
+  path <- start_path
 
   for (subdir in subdirs) {
     subdir_path <- file.path(path, subdir)
@@ -130,6 +136,29 @@ get_start_path <- function(path, subdirs) {
   path
 }
 
+# Reports a failure to normalize the start path
+# as coming from the function the user called, not from normalizePath().
+# The reason given by the system is kept as is: the path may be missing,
+# inaccessible, or not a path at all.
+stop_start_path <- function(cnd) {
+  message <- paste0("Can't resolve `path`: ", conditionMessage(cnd))
+  stop(simpleError(message, user_call()))
+}
+
+# The call to the outermost function on the call stack that belongs to this package,
+# i.e., the function the user called
+user_call <- function() {
+  ns <- topenv()
+  for (i in seq_len(sys.nframe())) {
+    env <- environment(sys.function(i))
+    if (!is.null(env) && identical(topenv(env), ns)) {
+      return(sys.call(i))
+    }
+  }
+
+  NULL
+}
+
 # Borrowed from devtools
 is_fs_root <- function(path) {
   identical(
@@ -139,9 +168,8 @@ is_fs_root <- function(path) {
 }
 
 #' @rdname find_root
-#' @description `get_root_desc()` returns the description of the criterion
-#'   for a root path. This is especially useful for composite root criteria
-#'   created with [|.root_criterion()].
+#' @description `get_root_desc()` returns the description of the criterion for a root path.
+#'   This is especially useful for composite root criteria created with [|.root_criterion()].
 #' @export
 get_root_desc <- function(criterion, path) {
   for (i in seq_along(criterion$testfun)) {
@@ -162,18 +190,16 @@ format_lines <- function(n) {
 }
 
 #' @details
-#' The `has_file()` function constructs a criterion that checks for the
-#' existence of a specific file (which itself can be in a subdirectory of the
-#' root) with specific contents.
+#' The `has_file()` function constructs a criterion
+#' that checks for the existence of a specific file (which itself can be in a subdirectory of the root) with specific contents.
 #'
 #' @rdname root_criterion
 #' @param filepath `[character(1)]`\cr
 #'   File path (can contain directories).
 #' @param contents,fixed `[character(1)]`\cr
 #'   If `contents` is `NULL` (the default), file contents are not checked.
-#'   Otherwise, `contents` is a regular expression
-#'   (if `fixed` is `FALSE`) or a search string (if `fixed` is `TRUE`), and
-#'   file contents are checked matching lines.
+#'   Otherwise, `contents` is a regular expression (if `fixed` is `FALSE`) or a search string (if `fixed` is `TRUE`),
+#'   and file contents are checked matching lines.
 #' @param n `[integerish(1)]`\cr
 #'   Maximum number of lines to read to check file contents.
 #' @export
@@ -216,8 +242,7 @@ has_file <- function(filepath, contents = NULL, n = -1L, fixed = FALSE) {
 }
 
 #' @details
-#' The `has_dir()` function constructs a criterion that checks for the
-#' existence of a specific directory.
+#' The `has_dir()` function constructs a criterion that checks for the existence of a specific directory.
 #'
 #' @rdname root_criterion
 #' @export
@@ -244,8 +269,8 @@ check_relative <- function(filepath) {
 }
 
 #' @details
-#' The `has_file_pattern()` function constructs a criterion that checks for the
-#' existence of a file that matches a pattern, with specific contents.
+#' The `has_file_pattern()` function constructs a criterion that checks for the existence of a file that matches a pattern,
+#' with specific contents.
 #'
 #' @rdname root_criterion
 #' @param pattern `[character(1)]`\cr
@@ -288,8 +313,7 @@ has_file_pattern <- function(pattern, contents = NULL, n = -1L, fixed = FALSE) {
 }
 
 #' @details
-#' The `has_basename()` function constructs a criterion that checks if the
-#' [base::basename()] of the root directory has a specific name,
+#' The `has_basename()` function constructs a criterion that checks if the [base::basename()] of the root directory has a specific name,
 #' with support for case-insensitive file systems.
 #'
 #' @rdname root_criterion
@@ -309,24 +333,60 @@ has_basename <- function(basename, subdir = NULL) {
   root_criterion(testfun, desc, subdir = subdir)
 }
 
+#' Prespecified criteria
+#'
+#' This is a collection of commonly used root criteria.
+#'
+#' @format NULL
+#' @name criteria
+NULL
+
+#' @details
+#' `is_rstudio_project` looks for a file with extension `.Rproj`.
+#'
+#' @rdname criteria
 #' @export
 is_rstudio_project <- has_file_pattern("[.]Rproj$", contents = "^Version: ", n = 1L)
 
+#' @details
+#' `is_vscode_project` looks for a `.vscode/settings.json` file.
+#'
+#' @rdname criteria
 #' @export
 is_vscode_project <- has_file(".vscode/settings.json")
 
+#' @details
+#' `is_r_package` looks for a `DESCRIPTION` file.
+#'
+#' @rdname criteria
 #' @export
 is_r_package <- has_file("DESCRIPTION", contents = "^Package: ")
 
+#' @details
+#' `is_remake_project` looks for a `remake.yml` file.
+#'
+#' @rdname criteria
 #' @export
 is_remake_project <- has_file("remake.yml")
 
+#' @details
+#' `is_drake_project` looks for a `.drake` directory.
+#'
+#' @rdname criteria
 #' @export
 is_drake_project <- has_dir(".drake")
 
+#' @details
+#' `is_targets_project` looks for a `_targets.R` file.
+#'
+#' @rdname criteria
 #' @export
 is_targets_project <- has_file("_targets.R")
 
+#' @details
+#' `is_pkgdown_project` looks for a `_pkgdown.yml`, `_pkgdown.yaml`, `pkgdown/_pkgdown.yml` and/or `inst/_pkgdown.yml` file.
+#'
+#' @rdname criteria
 #' @export
 is_pkgdown_project <-
   has_file("_pkgdown.yml") |
@@ -336,36 +396,65 @@ is_pkgdown_project <-
     has_file("inst/_pkgdown.yml") |
     has_file("inst/_pkgdown.yaml")
 
+#' @details
+#' `is_renv_project` looks for an `renv.lock` file.
+#'
+#' @rdname criteria
 #' @export
 is_renv_project <- has_file("renv.lock", contents = '"Packages":\\s*\\{')
 
+#' @details
+#' `is_projectile_project` looks for a `.projectile` file.
+#'
+#' @rdname criteria
 #' @export
 is_projectile_project <- has_file(".projectile")
 
+#' @details
+#' `is_quarto_project` looks for a `_quarto.yml` file.
+#'
+#' @rdname criteria
 #' @export
 is_quarto_project <- has_file("_quarto.yml")
 
+#' @details
+#' `is_git_root` looks for a `.git` directory.
+#'
+#' @rdname criteria
 #' @export
 is_git_root <- has_dir(".git") | has_file(".git", contents = "^gitdir: ")
 
+#' @details
+#' `is_svn_root` looks for a `.svn` directory.
+#'
+#' @rdname criteria
 #' @export
 is_svn_root <- has_dir(".svn")
 
+#' @details
+#' `is_vcs_root` looks for the root of a version control system,
+#' currently only Git and SVN are supported.
+#'
+#' @rdname criteria
 #' @export
 is_vcs_root <- is_git_root | is_svn_root
 
+#' @details
+#' `is_testthat` looks for the `testthat` directory, works when developing, testing, and checking a package.
+#'
+#' @rdname criteria
 #' @export
 is_testthat <- has_basename("testthat", c("tests/testthat", "testthat"))
 
+#' @details
+#' `from_wd` uses the current working directory.
+#'
+#' @rdname criteria
 #' @export
 from_wd <- root_criterion(function(path) TRUE, "from current working directory")
 
-#' Prespecified criteria
-#'
-#' This is a collection of commonly used root criteria.
-#'
 #' @format NULL
-#'
+#' @rdname criteria
 #' @export
 criteria <- structure(
   list(
@@ -391,126 +480,3 @@ criteria <- structure(
 str.root_criteria <- function(object, ...) {
   str(lapply(object, format))
 }
-
-#' @details
-#' `is_rstudio_project` looks for a file with extension `.Rproj`.
-#'
-#' @format NULL
-#' @rdname criteria
-#' @export
-"is_rstudio_project"
-
-#' @details
-#' `is_vscode_project` looks for a `.vscode/settings.json` file.
-#'
-#' @format NULL
-#' @rdname criteria
-#' @export
-"is_vscode_project"
-
-#' @details
-#' `is_r_package` looks for a `DESCRIPTION` file.
-#'
-#' @format NULL
-#' @rdname criteria
-#' @export
-"is_r_package"
-
-#' @details
-#' `is_remake_project` looks for a `remake.yml` file.
-#'
-#' @format NULL
-#' @rdname criteria
-#' @export
-"is_remake_project"
-
-#' @details
-#' `is_drake_project` looks for a `.drake` directory.
-#'
-#' @format NULL
-#' @rdname criteria
-#' @export
-"is_drake_project"
-
-
-#' @details
-#' `is_targets_project` looks for a `_targets.R` file.
-#'
-#' @format NULL
-#' @rdname criteria
-#' @export
-"is_targets_project"
-
-#' @details
-#' `is_pkgdown_project` looks for a `_pkgdown.yml`, `_pkgdown.yaml`, `pkgdown/_pkgdown.yml` and/or `inst/_pkgdown.yml` file.
-#'
-#' @format NULL
-#' @rdname criteria
-#' @export
-"is_pkgdown_project"
-
-#' @details
-#' `is_renv_project` looks for an `renv.lock` file.
-#'
-#' @format NULL
-#' @rdname criteria
-#' @export
-"is_renv_project"
-
-#' @details
-#' `is_projectile_project` looks for a `.projectile` file.
-#'
-#' @format NULL
-#' @rdname criteria
-#' @export
-"is_projectile_project"
-
-#' @details
-#' `is_quarto_project` looks for a `_quarto.yml` file.
-#'
-#' @format NULL
-#' @rdname criteria
-#' @export
-"is_quarto_project"
-
-#' @details
-#' `is_git_root` looks for a `.git` directory.
-#'
-#' @format NULL
-#' @rdname criteria
-#' @export
-"is_git_root"
-
-#' @details
-#' `is_svn_root` looks for a `.svn` directory.
-#'
-#' @format NULL
-#' @rdname criteria
-#' @export
-"is_svn_root"
-
-#' @details
-#' `is_vcs_root` looks for the root of a version control
-#' system, currently only Git and SVN are supported.
-#'
-#' @format NULL
-#' @rdname criteria
-#' @export
-"is_vcs_root"
-
-#' @details
-#' `is_testthat` looks for the `testthat` directory, works when
-#'   developing, testing, and checking a package.
-#'
-#' @format NULL
-#' @rdname criteria
-#' @export
-"is_testthat"
-
-#' @details
-#' `from_wd` uses the current working directory.
-#'
-#' @format NULL
-#' @rdname criteria
-#' @export
-"from_wd"

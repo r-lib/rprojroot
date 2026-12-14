@@ -9,9 +9,8 @@
 Robust, reliable and flexible paths to files below a project root. The 'root' of a project is defined as a directory that matches a certain criterion, e.g., it contains a certain regular file.
 }
 \details{
-See the "Value" section in \code{\link[=root_criterion]{root_criterion()}} for documentation
-of root criterion objects, and  \link{criteria} for useful predefined
-root criteria.
+See the "Value" section in \code{\link[=root_criterion]{root_criterion()}} for documentation of root criterion objects,
+and  \link{criteria} for useful predefined root criteria.
 }
 \examples{
 criteria
@@ -32,5 +31,10 @@ Useful links:
 }
 \author{
 \strong{Maintainer}: Kirill Müller \email{kirill@cynkra.com} (\href{https://orcid.org/0000-0002-1416-3412}{ORCID})
+
+Authors:
+\itemize{
+  \item Kirill Müller \email{kirill@cynkra.com} (\href{https://orcid.org/0000-0002-1416-3412}{ORCID})
+}
 
 }

@@ -1,5 +1,19 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# rprojroot 2.1.2 (2026-12-14)
+
+## Bug fixes
+
+- `find_root()`, `find_root_file()` and the `find_*_root_file()` functions now report a start `path` that cannot be resolved as their own error, with the reason given by the system, instead of an error from `normalizePath()` (#119).
+
+## Documentation
+
+- The README states the goals and non-goals of the package (#254).
+
+- New contributing guide (#96).
+
+
+
 # rprojroot 2.1.1 (2025-08-26)
 
 ## Features
@@ -157,6 +171,9 @@
 # rprojroot 1.0-2 (2016-03-28)
 
 - Fix test that fails on Windows only on CRAN.
+
+
+# rprojroot 1.0-1 (2016-03-27)
 
 
 # rprojroot 1.0 (2016-03-26)
