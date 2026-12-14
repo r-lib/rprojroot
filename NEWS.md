@@ -1,5 +1,9 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# rprojroot (development version)
+
+Changes since v2.1.2: <https://github.com/r-lib/rprojroot/compare/v2.1.2...main>
+
 # rprojroot 2.1.2 (2026-12-14)
 
 ## Bug fixes
